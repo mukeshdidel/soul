@@ -1,0 +1,113 @@
+# ==============================
+# Build directories
+# ==============================
+bin/
+bin-int/
+build/
+out/
+Debug/
+Release/
+x64/
+x86/
+
+# Visual Studio build directories
+.vs/
+.vscode/
+
+# ==============================
+# Visual Studio generated files
+# ==============================
+*.sln
+*.vcxproj
+*.vcxproj.filters
+*.vcxproj.user
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Visual Studio Code analysis / compiler metadata
+*.obj
+*.obj.dt.*
+*.pdb
+*.idb
+*.ilk
+*.tlog
+*.lastbuildstate
+*.log
+
+# CMake
+CMakeFiles/
+CMakeCache.txt
+cmake-build-*/
+CMakeScripts/
+Testing/
+CTestTestfile.cmake
+cmake_install.cmake
+install_manifest.txt
+
+# ==============================
+# Compiled binaries
+# ==============================
+*.o
+*.a
+*.lib
+*.dll
+*.exe
+*.so
+*.dylib
+*.out
+
+# ==============================
+# Debug / profiling files
+# ==============================
+*.dmp
+*.stackdump
+*.gch
+*.pch
+*.ipch
+
+# ==============================
+# IDEs
+# ==============================
+.idea/
+.vscode/
+.vs/
+
+# ==============================
+# OS files
+# ==============================
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ==============================
+# Temporary files
+# ==============================
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*.orig
+*~
+
+# ==============================
+# Logs
+# ==============================
+*.log
+
+# ==============================
+# Dependencies
+# ==============================
+/dependencies/
+/lib/
+/include/external/
+/ThirdParty/
+
+
+
+# ==============================
+# Assets
+# ==============================
+/assets/
