@@ -1,55 +1,66 @@
+
 #pragma once
+
 #include <Soulpch.h>
 
+#include <Soul/Core/Window.h>
 
-namespace Soul
-{
+// Events
+#include <Soul/Event/Event.h>
+#include <Soul/Event/EventDispatcher.h>
+#include <Soul/Event/ApplicationEvent.h>
 
 
-    class VirtualFileSystem;
-    class ProjectManager;
-    class ProjectContext;
+namespace Soul {
 
     class Application
     {
     public:
-        Application(const std::vector<std::string>& args);
+        Application(
+            const std::vector<std::string>& args,
+            const std::string& name = "Soul Application"
+        );
+
         virtual ~Application();
 
         void Run();
+        void OnEvent(Event& event);
         void Close();
 
-        //void PushLayer(/* Layer* layer */);
-        //void PushOverlay(/* Layer* overlay */);
+        inline static Application& Get() { return *s_Instance; }
 
-        //Window& GetWindow();
+        inline Window& GetWindow() { return *m_Window; }
 
-        //VirtualFileSystem& GetVFS();
-        //ProjectManager& GetProjectManager();
+        inline const std::vector<std::string>& GetCommandLineArgs() const
+        {
+            return m_CommandLineArgs;
+        }
 
-        //ProjectContext* GetActiveProject() const;
-
-    protected:
-        virtual void OnInit();
-        virtual void OnShutdown();
-
-        virtual void OnUpdate(float deltaTime);
-        virtual void OnRender();
+        // Push layers and overlays later.
 
     private:
-        void Initialize();
-        void Shutdown();
+        bool OnWindowClose(WindowCloseEvent& e);
+        bool OnWindowResize(WindowResizeEvent& e);
 
     private:
-        std::vector<std::string> m_Args;
+        bool m_IsRunning = true;
+        bool m_Minimized = false;
 
-        //Scope<Window> m_Window;
-        //Scope<LayerStack> m_LayerStack;
+        float m_LastFrameTime = 0.0f;
 
-        //Scope<VirtualFileSystem> m_VFS;
-        //Scope<ProjectManager> m_ProjectManager;
+        std::string m_Name;
+        std::vector<std::string> m_CommandLineArgs;
 
-        bool m_Running = true;
-        bool m_Initialized = false;
+        Scope<Window> m_Window;
+
+        // LayerStack m_LayerStack;
+
+    private:
+        static Application* s_Instance;
     };
+
+    Application* CreateApplication(
+        const std::vector<std::string>& args
+    );
+
 }

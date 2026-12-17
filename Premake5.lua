@@ -15,7 +15,7 @@ outdir = "%{cfg.buildcfg}-%{cfg.system}-%{cfg.architecture}"
 
 IncludeDir = {}
 
--- IncludeDir["GLFW"]        = "Soul/vendor/GLFW/include"
+IncludeDir["GLFW"]        = "ThirdParty/GLFW/include"
 -- IncludeDir["Glad"]        = "Soul/vendor/Glad/include"
 -- IncludeDir["entt"]        = "Soul/vendor/entt/include"
 IncludeDir["glm"]         = "ThirdParty/glm"
@@ -33,7 +33,7 @@ LibraryDir = {}
 -- LibraryDir["ZlibDebug"] = "Soul/vendor/assimp/build-static-vs2026/contrib/zlib/Debug"
 -- LibraryDir["ZlibRelease"] = "Soul/vendor/assimp/build-static-vs2026/contrib/zlib/Release"
 
--- include "Soul/vendor/GLFW"
+include "ThirdParty/GLFW"
 -- include "Soul/vendor/Glad"
 -- include "Soul/vendor/imgui"
 
@@ -47,7 +47,7 @@ project "Soul"
     targetdir ("bin/" .. outdir .. "/%{prj.name}")
     objdir ("bin-int/" .. outdir .. "/%{prj.name}")
 
-    pchheader "Soulpch.h"
+    pchheader "Soul/src/Soulpch.h"
     pchsource "Soul/src/Soulpch.cpp"
 
     files
@@ -58,7 +58,6 @@ project "Soul"
         
 
         -- "%{prj.name}/vendor/entt/include/**.hpp",
-        -- "ThirdParty/glm/glm/**.hpp",
 
         -- "%{prj.name}/vendor/stb_image/include/stb_image.h",
         -- "%{prj.name}/vendor/stb_image/include/stb_image.cpp"
@@ -67,7 +66,7 @@ project "Soul"
     includedirs
     {
         "%{prj.name}/src",
-        -- "%{IncludeDir.GLFW}",
+        "%{IncludeDir.GLFW}",
         -- "%{IncludeDir.Glad}",
         -- "%{IncludeDir.entt}",
         "%{IncludeDir.glm}",
@@ -85,7 +84,7 @@ project "Soul"
 
     links
     {
-        -- "GLFW",
+        "GLFW"
         -- "Glad"
     }
 

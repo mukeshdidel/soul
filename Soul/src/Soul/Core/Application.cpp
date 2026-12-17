@@ -1,94 +1,140 @@
-
 #include <Soulpch.h>
 #include "Application.h"
 
-namespace Soul
-{
-    Application::Application(const std::vector<std::string>& args)
-        : m_Args(args)
-    {
-        Initialize();
-    }
 
-    Application::~Application()
-    {
-        Shutdown();
-    }
+//#include <Soul/Renderer/Renderer.h>
+//#include <Soul/Assets/AssetManager.h>
+#include <Soul/Event/EventDispatcher.h>
+#include <Soul/Event/ApplicationEvent.h>
 
-    void Application::Initialize()
-    {
-        //// 1. Create the window
-        //m_Window = CreateScope<Window>();
 
-        //// 2. Create the layer stack
-        //m_LayerStack = CreateScope<LayerStack>();
 
-        // 3. Create the VFS
-        //m_VFS = CreateScope<VirtualFileSystem>();
+namespace Soul {
 
-        // 4. Initialize engine-level mounts
-        // engine://
-        // editor:// (when needed)
-        // user://
 
-        // 5. Create the ProjectManager
-        // It uses the VFS to manage project mounts.
-        //m_ProjectManager =
-        //    CreateScope<ProjectManager>(*m_VFS);
+	Application* Application::s_Instance = nullptr;
 
-        // 6. Initialize renderer and other required systems
-        // Renderer::Init();
 
-        // 7. Let the derived application initialize itself
-        OnInit();
+	Application::Application(const std::string& name)
+	{
+		s_Instance = this;
 
-        m_Initialized = true;
-    }
+		m_Window = Window::Create(WindowProps(name));
+		m_Window->SetEventCallback(
+			[this](Event& e) { this->OnEvent(e); }
+		);
 
-    void Application::Run()
-    {
-        while (m_Running)
-        {
-            // Poll window events
-            //m_Window->OnUpdate();
+		//RenderSettings settings;
+		//settings.Width = static_cast<uint32_t>(m_Window->GetWidth());
+		//settings.Height = static_cast<uint32_t>(m_Window->GetHeight());
 
-            // Update application
-            OnUpdate(0.0f);
+		//Renderer::Init(settings);
 
-            // Render
-            OnRender();
-        }
-    }
+		//AssetManager::Init();
 
-    void Application::Close()
-    {
-        m_Running = false;
-    }
+	}
 
-    void Application::Shutdown()
-    {
-        if (!m_Initialized)
-            return;
 
-        OnShutdown();
 
-        // Close active project before destroying VFS.
-        //if (m_ProjectManager)
-        //    m_ProjectManager->CloseProject();
+	Application::~Application()
+	{
+	}
 
-        // Renderer::Shutdown();
 
-        //m_ProjectManager.reset();
-        //m_VFS.reset();
+	void Application::Run()
+	{
+		while (m_IsRunning) {
 
-        //m_LayerStack.reset();
-        //m_Window.reset();
+			float time = m_Window->GetTime();
+			float timeStep = time - m_LastFrameTime;
+			m_LastFrameTime = time;
 
-        m_Initialized = false;
-    }
+			if (!m_Minimized)
+			{
+				{
 
-    void Application::OnInit() {}
-    void Application::OnShutdown() {}
-    void Application::OnUpdate(float deltaTime) {}
-    void Application::OnRender() {}
+					for (Layer* layer : m_LayerStack)
+						layer->OnUpdate(timeStep);
+				}
+			}
+			m_Window->OnUpdate();
+		}
+	}
+
+	void Application::OnEvent(Event& event)
+	{
+
+		EventDispatcher dispatcher(event);
+		dispatcher.Dispatch<WindowCloseEvent>([this](WindowCloseEvent& e) {
+			return this->OnWindowClose(e);
+			});
+		dispatcher.Dispatch<WindowResizeEvent>([this](WindowResizeEvent& e) {
+			return this->OnWindowResize(e);
+			});
+
+
+		for (auto it = m_LayerStack.end(); it != m_LayerStack.begin(); )
+		{
+			(*--it)->OnEvent(event);
+			if (event.Handled)
+				break;
+		}
+
+	}
+
+	void Application::Close()
+	{
+		m_IsRunning = false;
+	}
+
+	void Application::PushLayer(Layer* layer)
+	{
+		m_LayerStack.PushLayer(layer);
+		layer->OnAttach();
+	}
+
+	void Application::PushOverlay(Layer* overlay)
+	{
+		m_LayerStack.PushOverlay(overlay);
+		overlay->OnAttach();
+	}
+
+	void Application::PopLayer(Layer* layer)
+	{
+		m_LayerStack.PopLayer(layer);
+		layer->OnDetach();
+	}
+
+	void Application::PopOverlay(Layer* overlay)
+	{
+		m_LayerStack.PopOverlay(overlay);
+		overlay->OnDetach();
+	}
+
+	bool Application::OnWindowClose(WindowCloseEvent& e)
+	{
+		Close();
+		return true;
+	}
+
+	bool Application::OnWindowResize(WindowResizeEvent& e)
+	{
+		if (e.GetHeight() == 0 || e.GetWidth() == 0)
+		{
+			m_Minimized = true;
+			return false;
+		}
+
+		m_Minimized = false;
+
+
+		// Keeps the swap chain target (and so the viewport) the size of the window.
+		// Every other render target follows by itself in the next frame.
+		Renderer::OnViewportResize(e.GetWidth(), e.GetHeight());
+
+
+		return false;
+	}
+
+
 }

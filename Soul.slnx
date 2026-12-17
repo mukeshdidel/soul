@@ -5,6 +5,8 @@
     <BuildType Name="Release" />
     <Platform Name="x64" />
   </Configurations>
+  <Project Path="ThirdParty\GLFW\GLFW.vcxproj" Id="154B857C-0182-860D-AA6E-6C109684020F">
+  </Project>
   <Project Path="Soul\Soul.vcxproj" Id="A87A8C7C-94B1-8D0D-3D9E-731029B4090F">
   </Project>
 </Solution>

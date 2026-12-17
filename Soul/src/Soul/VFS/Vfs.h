@@ -1,5 +1,4 @@
 #pragma once
-#include <Soulpch.h>
 #include <Soul/Core/Result.h>
 #include <Soul/VFS/FileWatch.h>
 #include <Soul/VFS/StorageBackend.h>

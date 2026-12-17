@@ -2,8 +2,7 @@
 
 #include <Soul/VFS/VirtualPath.h>
 
-#include <functional>
-#include <string>
+
 
 namespace Soul
 {

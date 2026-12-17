@@ -1,5 +1,16 @@
 #pragma once
 
+#ifdef SL_PLATFORM_WINDOWS
+
+#include <intrin.h>
+#define SOUL_DEBUGBREAK() __debugbreak()
+
+#else
+
+#error "Platform not supported!"
+
+#endif
+
 #include <memory>
 
 
