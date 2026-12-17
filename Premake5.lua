@@ -18,7 +18,7 @@ IncludeDir = {}
 -- IncludeDir["GLFW"]        = "Soul/vendor/GLFW/include"
 -- IncludeDir["Glad"]        = "Soul/vendor/Glad/include"
 -- IncludeDir["entt"]        = "Soul/vendor/entt/include"
--- IncludeDir["glm"]         = "Soul/vendor/glm"
+IncludeDir["glm"]         = "ThirdParty/glm"
 -- IncludeDir["stb_image"]   = "Soul/vendor/stb_image/include"
 -- IncludeDir["Assimp"]      = "Soul/vendor/assimp/include"
 -- IncludeDir["AssimpBuild"] = "Soul/vendor/assimp/build-static-vs2026/include"
@@ -58,7 +58,7 @@ project "Soul"
         
 
         -- "%{prj.name}/vendor/entt/include/**.hpp",
-        -- "%{prj.name}/vendor/glm/glm/**.hpp",
+        -- "ThirdParty/glm/glm/**.hpp",
 
         -- "%{prj.name}/vendor/stb_image/include/stb_image.h",
         -- "%{prj.name}/vendor/stb_image/include/stb_image.cpp"
@@ -70,7 +70,7 @@ project "Soul"
         -- "%{IncludeDir.GLFW}",
         -- "%{IncludeDir.Glad}",
         -- "%{IncludeDir.entt}",
-        -- "%{IncludeDir.glm}",
+        "%{IncludeDir.glm}",
         -- "%{IncludeDir.stb_image}",
         -- "%{IncludeDir.Assimp}",
         -- "%{IncludeDir.AssimpBuild}",
